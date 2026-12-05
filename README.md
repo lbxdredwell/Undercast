@@ -6,7 +6,7 @@ A phone-installable web app (PWA) that shows the same forecast as the Linux `rai
 - Forecast: [Open-Meteo](https://open-meteo.com/) (free for non-commercial use, no key)
 - Saved in `localStorage`: your ZIP, the ZIP's coordinates, and the last forecast, so it opens instantly and works offline with the last forecast.
 
-Units are °F and inches. Each ▮ in the gauge is 0.02 in of rain, and a full bar is 0.40 in or more. Use the ⚙ button to change the ZIP.
+Units are °F and inches. Each gauge cell is 0.02 in of rain, and a full bar is 0.40 in or more. Use the ⚙ button to change the ZIP.
 
 ## Host it on GitHub Pages
 
@@ -22,4 +22,4 @@ Units are °F and inches. Each ▮ in the gauge is 0.02 in of rain, and a full b
 
 ## Updating
 
-Edit the files in the repo. If you change `index.html`, bump `CACHE` in `sw.js` (e.g. `undercast-v5`) so installed copies pick it up.
+Edit the files in the repo. If you change `index.html`, bump `CACHE` in `sw.js` (e.g. `undercast-v6`) so installed copies pick it up.
