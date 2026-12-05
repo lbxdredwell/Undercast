@@ -1,5 +1,5 @@
 // Caches the app shell so the app opens offline. Forecast data is cached by the page itself.
-const CACHE = "undercast-v3";
+const CACHE = "undercast-v4";
 const SHELL = [
   "./",
   "index.html",

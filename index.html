@@ -7,150 +7,58 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#101114">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Undercast">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
-  :root {
-    --bg: #f4f6f8; --card: #ffffff; --text: #101820; --muted: #6a7682; --line: #e1e6ea;
-    --accent: #2a7de1; --light: #4aa3df; --mod: #e0a100; --heavy: #d6453d;
-    --now: #e8f1fd; --track: #edf0f3;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f1720; --card: #172230; --text: #e8eef4; --muted: #8b99a8; --line: #25323f;
-      --accent: #5aa2ff; --light: #5bb4ee; --mod: #f0b429; --heavy: #ff6b61;
-      --now: #1d3350; --track: #1f2c3a;
-      color-scheme: dark;
-    }
-  }
+  :root { --bg:#101114; --fg:#ffffff; --d:#8a8f9a; --line:#2a2d35; color-scheme: dark; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  body { padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0)
-                  env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0); }
-  main { max-width: 560px; margin: 0 auto; padding: 14px 14px 40px; }
-
-  header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .place { font-weight: 600; font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .actions { display: flex; gap: 6px; }
-  .icon-btn { border: 0; background: var(--card); color: var(--text); width: 40px; height: 40px;
-    border-radius: 12px; font-size: 1.15rem; cursor: pointer; box-shadow: 0 0 0 1px var(--line) inset; }
-  .icon-btn:active { transform: scale(.96); }
-  .spin { animation: spin .8s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  .hero { background: var(--card); border-radius: 18px; padding: 16px; margin-top: 12px;
-    box-shadow: 0 0 0 1px var(--line) inset; }
-  .hero-top { display: flex; align-items: center; gap: 14px; }
-  .hero-icon { font-size: 3.2rem; line-height: 1; }
-  .hero-temp { font-size: 3.4rem; font-weight: 700; line-height: 1; letter-spacing: -1px; }
-  .hero-desc { color: var(--muted); margin-top: 4px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .chip { background: var(--bg); border-radius: 999px; padding: 5px 11px; font-size: .86rem; white-space: nowrap; }
-  .chip b { font-weight: 600; }
-
-  .status { color: var(--muted); font-size: .8rem; margin: 10px 4px 6px; min-height: 1.2em; }
-  .status.warn { color: var(--heavy); }
-
-  .list { background: var(--card); border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line) inset; }
-  .head, .row { display: grid; grid-template-columns: 52px 30px 46px 44px 1fr; align-items: center;
-    gap: 6px; padding: 9px 12px; }
-  .head { color: var(--muted); font-size: .72rem; font-weight: 600; letter-spacing: .04em;
-    text-transform: uppercase; border-bottom: 1px solid var(--line); }
-  .row { border-bottom: 1px solid var(--line); }
-  .row:last-child { border-bottom: 0; }
-  .row.now { background: var(--now); }
-  .row.dim { opacity: .55; }
-  .hr { font-weight: 600; font-size: .92rem; }
-  .ic { font-size: 1.15rem; text-align: center; }
-  .tp { font-weight: 600; text-align: right; }
-  .pr { text-align: right; font-size: .88rem; color: var(--muted); }
-  .pr.hi { color: var(--accent); font-weight: 600; }
-  .bar { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .track { flex: 1; height: 10px; background: var(--track); border-radius: 6px; overflow: hidden; }
-  .fill { height: 100%; border-radius: 6px; }
-  .amt { width: 44px; text-align: right; font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .note { grid-column: 1 / -1; font-size: .78rem; color: var(--muted); padding-left: 2px; margin-top: -2px; }
-  .sun { color: #c98900; font-weight: 600; }
-  @media (prefers-color-scheme: dark) { .sun { color: #f0b429; } }
-
-  .foot { color: var(--muted); font-size: .74rem; text-align: center; margin-top: 16px; }
-  .foot a { color: inherit; }
-
-  dialog { border: 0; border-radius: 18px; padding: 20px; width: min(92vw, 380px);
-    background: var(--card); color: var(--text); box-shadow: 0 10px 40px rgba(0,0,0,.35); }
-  dialog::backdrop { background: rgba(0,0,0,.5); }
-  dialog h2 { margin: 0 0 4px; font-size: 1.25rem; }
-  dialog p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
-  label { display: block; font-size: .8rem; color: var(--muted); margin: 12px 0 4px; font-weight: 600; }
-  input[type=text], select { width: 100%; font: inherit; font-size: 1.15rem; padding: 11px 12px;
-    border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
-  input[type=text] { letter-spacing: .12em; }
-  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-  .err { color: var(--heavy); font-size: .85rem; min-height: 1.3em; margin-top: 8px; }
-  .btns { display: flex; gap: 10px; margin-top: 14px; }
-  .btn { flex: 1; font: inherit; font-weight: 600; padding: 12px; border-radius: 12px; border: 0; cursor: pointer; }
-  .btn.primary { background: var(--accent); color: #fff; }
-  .btn.ghost { background: var(--bg); color: var(--text); }
-  .btn:disabled { opacity: .6; }
-  #term { margin: 12px 0 0; padding: 12px; background: #1c1c1c; color: #d0d0d0; border-radius: 12px;
-    font: 13px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
-    white-space: pre; overflow-x: auto; box-shadow: 0 0 0 1px #333 inset; }
-  .t-dim { color: #727272; } .t-c { color: #4ec9d4; } .t-y { color: #e5c07b; }
-  .t-r { color: #f26b6b; } .t-b { color: #6aa5ff; } .t-bold { font-weight: 700; color: #fff; }
-
-  html.theme-terminal {
-    --bg: #141414; --card: #1c1c1c; --text: #d0d0d0; --muted: #7a7a7a; --line: #333;
-    --accent: #4ec9d4; --heavy: #f26b6b; color-scheme: dark;
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
-  }
-  html.theme-terminal body, html.theme-terminal dialog, html.theme-terminal input,
-  html.theme-terminal select, html.theme-terminal button { font-family: inherit; }
-  html.theme-terminal .place::before { content: "$ undercast  "; color: var(--accent); }
-  html.theme-terminal .icon-btn, html.theme-terminal dialog { border-radius: 8px; }
-  html.theme-terminal .btn.primary { color: #111; }
-
-  [hidden] { display: none !important; }
+  html, body { margin:0; background:var(--bg); color:var(--fg);
+    font:16px/1.4 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace; }
+  body { padding: env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0); }
+  main { max-width:560px; margin:0 auto; padding:10px 12px 32px; text-align:center; }
+  header { display:flex; justify-content:flex-end; gap:6px; }
+  .icon-btn { border:0; background:#1b1d23; color:var(--fg); width:40px; height:40px; border-radius:8px;
+    font:inherit; font-size:1.15rem; cursor:pointer; box-shadow:0 0 0 1px var(--line) inset; }
+  .icon-btn:active { transform:scale(.96); }
+  .spin { animation:spin .8s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  #term { display:inline-block; margin:8px 0 0; text-align:left; white-space:pre; font:inherit; line-height:1.3;
+    font-size:clamp(10px, calc((100vw - 24px) / 24.2), 16px); }
+  .b{color:#7aa2ff} .c{color:#5fe0e0} .g{color:#5fe05f} .y{color:#ffd75f} .r{color:#ff6b6b}
+  .hr{color:#ff7b7b} .hc{color:#80f0ff} .sy{color:#ffee58} .d{color:var(--d)} .bd{font-weight:700}
+  .status { color:var(--d); font-size:.8rem; margin:10px 4px 6px; min-height:1.2em; }
+  .status.warn { color:#ff7b7b; }
+  .foot { color:var(--d); font-size:.72rem; margin-top:14px; }
+  .foot a { color:inherit; }
+  dialog { border:0; border-radius:8px; padding:20px; width:min(92vw,380px); background:#1b1d23; color:var(--fg);
+    font:inherit; box-shadow:0 10px 40px rgba(0,0,0,.5); text-align:left; }
+  dialog::backdrop { background:rgba(0,0,0,.6); }
+  dialog h2 { margin:0 0 4px; font-size:1.2rem; }
+  dialog p { margin:0 0 14px; color:var(--d); font-size:.9rem; }
+  label { display:block; font-size:.8rem; color:var(--d); margin:12px 0 4px; font-weight:600; }
+  input[type=text] { width:100%; font:inherit; font-size:1.15rem; letter-spacing:.12em; padding:11px 12px;
+    border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--fg); }
+  input:focus { outline:2px solid #80f0ff; outline-offset:1px; }
+  .err { color:#ff7b7b; font-size:.85rem; min-height:1.3em; margin-top:8px; }
+  .btns { display:flex; gap:10px; margin-top:14px; }
+  .btn { flex:1; font:inherit; font-weight:600; padding:12px; border-radius:8px; border:0; cursor:pointer; }
+  .btn.primary { background:#80f0ff; color:#101114; }
+  .btn.ghost { background:var(--bg); color:var(--fg); }
+  .btn:disabled { opacity:.6; }
+  [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <div class="place" id="place">Undercast</div>
-    <div class="actions">
-      <button class="icon-btn" id="refresh" title="Refresh" aria-label="Refresh">↻</button>
-      <button class="icon-btn" id="settings" title="Change ZIP code" aria-label="Settings">⚙</button>
-    </div>
+    <button class="icon-btn" id="refresh" title="Refresh" aria-label="Refresh">↻</button>
+    <button class="icon-btn" id="settings" title="Change ZIP code" aria-label="Settings">⚙</button>
   </header>
-
-  <section class="hero" id="hero" hidden>
-    <div class="hero-top">
-      <div class="hero-icon" id="heroIcon"></div>
-      <div>
-        <div class="hero-temp" id="heroTemp"></div>
-        <div class="hero-desc" id="heroDesc"></div>
-      </div>
-    </div>
-    <div class="chips" id="chips"></div>
-  </section>
-
   <pre id="term" hidden></pre>
-
   <div class="status" id="status"></div>
-
-  <section class="list" id="list" hidden>
-    <div class="head">
-      <div>Hour</div><div></div><div style="text-align:right" id="unitHead">°F</div>
-      <div style="text-align:right">Rain</div><div id="amtHead">Amount</div>
-    </div>
-    <div id="rows"></div>
-  </section>
-
   <p class="foot">Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
     · ZIP lookup: <a href="https://zippopotam.us/" target="_blank" rel="noopener">Zippopotam.us</a>
     · Stored only on this device</p>
@@ -159,20 +67,10 @@
 <dialog id="dlg">
   <form id="form" novalidate>
     <h2 id="dlgTitle">Welcome to Undercast</h2>
-    <p id="dlgText">Enter your ZIP code. It's used to look up your location and request your hourly forecast, and it's saved on this device.</p>
+    <p>Enter your ZIP code. It's used to look up your location and is saved on this device.</p>
     <label for="zip">US ZIP code</label>
     <input type="text" id="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5"
-           autocomplete="postal-code" placeholder="12345" required>
-    <label for="units">Units</label>
-    <select id="units">
-      <option value="imperial">°F · inches</option>
-      <option value="metric">°C · mm</option>
-    </select>
-    <label for="theme">Look</label>
-    <select id="theme">
-      <option value="terminal">Terminal (like the Linux script)</option>
-      <option value="modern">Modern (cards and icons)</option>
-    </select>
+           autocomplete="postal-code" placeholder="43147" required>
     <div class="err" id="err" role="alert"></div>
     <div class="btns">
       <button type="button" class="btn ghost" id="cancel" hidden>Cancel</button>
@@ -183,45 +81,24 @@
 
 <script>
 "use strict";
-
-// ---------- storage (every access guarded; private browsing can throw) ----------
-const K = { zip: "hw.zip", units: "hw.units", theme: "hw.theme", fc: "hw.forecast", geo: "hw.geo." };
+const K = { zip: "hw.zip", fc: "hw.forecast", geo: "hw.geo." };
 const load = (k, d = null) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-
 const $ = (id) => document.getElementById(id);
 const STALE_MS = 10 * 60 * 1000;
-const HOURS = 24;
+const W = 40;                                     // table width in characters
+const VER = 2;                                    // saved-forecast format
 
-// ---------- weather codes ----------
-const WMO = {
-  0: ["Clear", "☀️", "🌙"], 1: ["Mostly clear", "🌤️", "🌙"], 2: ["Partly cloudy", "⛅", "☁️"], 3: ["Overcast", "☁️", "☁️"],
-  45: ["Fog", "🌫️", "🌫️"], 48: ["Freezing fog", "🌫️", "🌫️"],
-  51: ["Light drizzle", "🌦️", "🌧️"], 53: ["Drizzle", "🌦️", "🌧️"], 55: ["Heavy drizzle", "🌧️", "🌧️"],
-  56: ["Freezing drizzle", "🌧️", "🌧️"], 57: ["Freezing drizzle", "🌧️", "🌧️"],
-  61: ["Light rain", "🌦️", "🌧️"], 63: ["Rain", "🌧️", "🌧️"], 65: ["Heavy rain", "🌧️", "🌧️"],
-  66: ["Freezing rain", "🌧️", "🌧️"], 67: ["Freezing rain", "🌧️", "🌧️"],
-  71: ["Light snow", "🌨️", "🌨️"], 73: ["Snow", "🌨️", "🌨️"], 75: ["Heavy snow", "❄️", "❄️"], 77: ["Snow grains", "🌨️", "🌨️"],
-  80: ["Light showers", "🌦️", "🌧️"], 81: ["Showers", "🌧️", "🌧️"], 82: ["Heavy showers", "🌧️", "🌧️"],
-  85: ["Snow showers", "🌨️", "🌨️"], 86: ["Heavy snow showers", "❄️", "❄️"],
-  95: ["Thunderstorm", "⛈️", "⛈️"], 96: ["Thunderstorm, hail", "⛈️", "⛈️"], 99: ["Thunderstorm, hail", "⛈️", "⛈️"],
-};
-const wmo = (code, day) => { const w = WMO[code] || ["—", "❔", "❔"]; return { label: w[0], icon: day ? w[1] : w[2] }; };
-
-// ---------- formatting ----------
+const sp = (c, t) => `<span class="${c}">${t}</span>`;
+const pe = (s, n) => s + " ".repeat(Math.max(0, n - s.length));
+const ps = (s, n) => " ".repeat(Math.max(0, n - s.length)) + s;
+const num = (v) => (typeof v === "number" && isFinite(v) ? v : 0);
 const hour12 = (h) => (h % 12) || 12;
 const hourOf = (iso) => parseInt(iso.slice(11, 13), 10);
 const fmtHour = (iso) => { const h = hourOf(iso); return hour12(h) + (h < 12 ? "am" : "pm"); };
 const fmtClock = (iso) => { const h = hourOf(iso); return hour12(h) + ":" + iso.slice(14, 16) + " " + (h < 12 ? "AM" : "PM"); };
 const fmtLocalTime = (ms) => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-const num = (v) => (typeof v === "number" && isFinite(v) ? v : 0);
-
-function tempColor(t, units) {
-  const f = units === "metric" ? t * 9 / 5 + 32 : t;
-  const c = Math.max(10, Math.min(95, f));              // clamp 10°F..95°F
-  const hue = 215 - ((c - 10) / 85) * 215;              // blue → red
-  return `hsl(${hue.toFixed(0)} 70% 48%)`;
-}
+const tcls = (t) => t < 32 ? "b" : t < 50 ? "c" : t < 70 ? "g" : t < 85 ? "y" : "r";
 
 // ---------- ZIP → coordinates (cached forever per ZIP) ----------
 async function getGeo(zip) {
@@ -235,196 +112,74 @@ async function getGeo(zip) {
   const j = await res.json();
   const p = j.places && j.places[0];
   if (!p) throw new Error("That ZIP code wasn't found.");
-  const geo = {
-    lat: parseFloat(p.latitude),
-    lon: parseFloat(p.longitude),
-    name: `${p["place name"]}, ${p["state abbreviation"]}`,
-  };
+  const geo = { lat: parseFloat(p.latitude), lon: parseFloat(p.longitude) };
   save(K.geo + zip, geo);
   return geo;
 }
 
-// ---------- forecast ----------
-async function getForecast(geo, units) {
-  const imperial = units === "imperial";
+// ---------- forecast (today only, °F, inches) ----------
+async function getForecast(geo) {
   const u = new URL("https://api.open-meteo.com/v1/forecast");
   u.search = new URLSearchParams({
     latitude: geo.lat, longitude: geo.lon,
-    current: "temperature_2m,weather_code,is_day",
-    hourly: "temperature_2m,precipitation,precipitation_probability,weather_code,is_day",
-    daily: "sunrise,sunset,temperature_2m_max,temperature_2m_min,precipitation_sum",
-    temperature_unit: imperial ? "fahrenheit" : "celsius",
-    precipitation_unit: imperial ? "inch" : "mm",
-    forecast_days: "2", timezone: "auto",
+    hourly: "temperature_2m,precipitation,precipitation_probability",
+    daily: "sunrise,sunset,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max",
+    temperature_unit: "fahrenheit", precipitation_unit: "inch",
+    forecast_days: "1", timezone: "auto",
   });
   const res = await fetch(u);
   if (!res.ok) throw new Error("Forecast request failed (" + res.status + ").");
   const j = await res.json();
-  if (!j.hourly || !j.current) throw new Error("Unexpected forecast response.");
+  if (!j.hourly || !j.daily) throw new Error("Unexpected forecast response.");
   return j;
 }
 
-// ---------- theme ----------
-const metaColors = [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => [m, m.content]);
-function applyTheme() {
-  const terminal = load(K.theme, "terminal") === "terminal";
-  document.documentElement.classList.toggle("theme-terminal", terminal);
-  metaColors.forEach(([m, orig]) => { m.content = terminal ? "#141414" : orig; });
-}
-
-// ---------- terminal rendering ----------
-function renderTerminal(rec, start) {
-  const { data: d, units } = rec;
-  const imperial = units === "imperial";
-  const deg = imperial ? "°F" : "°C";
-  const unitWord = imperial ? "in" : "mm";
-  const dd = d.daily, H = d.hourly, cur = d.current;
-  const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const sp = (cls, text) => `<span class="${cls}">${esc(text)}</span>`;
-  const fmtAmt = (v) => (imperial ? v.toFixed(2) : v.toFixed(1));
-  const BLOCKS = ["▏", "▎", "▍", "▌", "▋", "▊", "▉"];
-  const barOf = (mm) => {
-    const cells = Math.min(18, mm * 2);                  // one block per 0.5 mm, max 18
-    const full = Math.floor(cells);
-    const f = Math.min(7, Math.floor((cells - full) * 8));
-    let b = "█".repeat(full) + (f > 0 ? BLOCKS[f - 1] : "");
-    if (mm > 0 && !b) b = "▏";
-    return b;
-  };
-
-  const marks = {};
-  [0, 1].forEach((i) => {
-    if (dd.sunrise[i]) marks[dd.sunrise[i].slice(0, 13)] = ["t-y", "↑ sunrise " + fmtClock(dd.sunrise[i])];
-    if (dd.sunset[i]) marks[dd.sunset[i].slice(0, 13)] = ["t-b", "↓ sunset " + fmtClock(dd.sunset[i])];
-  });
-
-  const ct = cur.time;
-  const dayText = new Date(+ct.slice(0, 4), +ct.slice(5, 7) - 1, +ct.slice(8, 10))
-    .toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }).replace(",", "");
-  const cw = wmo(cur.weather_code, cur.is_day === 1);
-
-  const L = [];
-  L.push(`Now: ${esc(dayText)}, ${esc(fmtClock(ct))}`);
-  L.push(sp("t-y", "☀") + " Sunrise " + esc(fmtClock(dd.sunrise[0])) + "   " + sp("t-b", "☾") + " Sunset " + esc(fmtClock(dd.sunset[0])));
-  L.push(sp("t-bold", Math.round(num(cur.temperature_2m)) + deg) + "  " + esc(cw.label));
-  L.push(`High ${Math.round(num(dd.temperature_2m_max[0]))}°  Low ${Math.round(num(dd.temperature_2m_min[0]))}°  Rain ${fmtAmt(num(dd.precipitation_sum[0]))} ${unitWord}`);
-  L.push("");
-  L.push(sp("t-bold", "HOUR " + " " + deg.padStart(4) + " " + unitWord.padStart(5) + " " + "PROB".padStart(4)));
-
-  const end = Math.min(H.time.length, start + HOURS);
-  for (let i = start; i < end; i++) {
-    const time = H.time[i];
-    const isNow = i === start;
-    const amt = num(H.precipitation[i]);
-    const mm = imperial ? amt * 25.4 : amt;
-    const prob = Math.round(num(H.precipitation_probability[i]));
-    const barCls = mm >= 2 ? "t-r" : mm >= 0.5 ? "t-y" : "t-c";
-
-    if (hourOf(time) === 0 && !isNow) {
-      const day = new Date(+time.slice(0, 4), +time.slice(5, 7) - 1, +time.slice(8, 10))
-        .toLocaleDateString([], { weekday: "long" });
-      L.push(sp("t-dim", "── " + day + " ──"));
-    }
-    const label = (isNow ? "now" : fmtHour(time)).padEnd(5);
-    const row =
-      sp(isNow ? "t-bold" : "", label) + " " +
-      esc((Math.round(num(H.temperature_2m[i])) + "°").padStart(4)) + " " +
-      sp(amt > 0 ? "" : "t-dim", fmtAmt(amt).padStart(5)) + " " +
-      sp(prob >= 50 ? "t-c" : "", (prob + "%").padStart(4)) + "  " +
-      sp(barCls, barOf(mm)) +
-      (isNow ? sp("t-y", " ◀ now") : "");
-    L.push(row);
-    const m = marks[time.slice(0, 13)];
-    if (m) L.push("      " + sp(m[0], m[1]));
-  }
-  L.push("");
-  L.push(sp("t-dim", imperial ? "each █ = 0.5 mm (~0.02 in) of rain" : "each █ = 0.5 mm of rain"));
-  $("term").innerHTML = L.join("\n");
-}
-
-// ---------- rendering ----------
+// ---------- render (same layout as the `rain` script) ----------
 function render(rec) {
-  const { data: d, geo, units, t } = rec;
-  const imperial = units === "imperial";
-  const deg = imperial ? "°F" : "°C";
-  const mmOf = (v) => (imperial ? v * 25.4 : v);
-  const fmtAmt = (v) => (v <= 0 ? "–" : imperial ? v.toFixed(2) : v.toFixed(1));
-  const unitWord = imperial ? "in" : "mm";
+  const d = rec.data, H = d.hourly, dd = d.daily;
+  // "now" in the forecast location's clock, from the device clock, so a saved forecast still shows the right hour
+  const local = new Date(Date.now() + num(d.utc_offset_seconds) * 1000).toISOString();
+  const nowKey = local.slice(0, 13), today = local.slice(0, 10);
+  const start = H.time.findIndex((x) => x.startsWith(nowKey));
+  if (start === -1) return false;
 
-  $("place").textContent = geo.name;
+  const day = new Date(+today.slice(0, 4), +today.slice(5, 7) - 1, +today.slice(8, 10))
+    .toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }).replace(",", "");
+  const hi = Math.round(num(dd.temperature_2m_max[0])), lo = Math.round(num(dd.temperature_2m_min[0]));
+  const pm = dd.precipitation_probability_max && dd.precipitation_probability_max[0];
+  const pmax = typeof pm === "number" ? Math.round(pm) + "%" : "--";
+  const sr = dd.sunrise[0], ss = dd.sunset[0];
 
-  // where "now" is, in the forecast's own (location-local) clock
-  const nowKey = d.current.time.slice(0, 13);
-  let start = d.hourly.time.findIndex((x) => x.startsWith(nowKey));
-  const aligned = start !== -1;
-  if (!aligned) start = 0;
+  const L = [""];
+  L.push(" ".repeat(Math.floor((W - day.length) / 2)) + sp("bd", day));
+  L.push("");
+  L.push("  " + sp("d", pe("SUN", 12) + pe("TEMP", 11) + "RAIN"));
+  L.push("  " + sp("sy", "↑") + " " + pe(fmtClock(sr), 10) + sp("d", "High") + " " + sp(tcls(hi), ps(hi + "°", 3)) +
+    "   " + sp("d", "Total") + "  " + sp("hc", num(dd.precipitation_sum[0]).toFixed(2) + " in"));
+  L.push("  " + sp("b", "↓") + " " + pe(fmtClock(ss), 10) + sp("d", "Low") + "  " + sp(tcls(lo), ps(lo + "°", 3)) +
+    "   " + sp("d", "Chance") + "  " + sp("hc", pmax));
+  L.push(sp("d", "─".repeat(W)));
+  L.push(sp("bd", "  HOUR  TEMP  PROB  RAIN"));
 
-  const terminal = load(K.theme, "terminal") === "terminal";
-  $("term").hidden = !terminal;
-  $("hero").hidden = terminal;
-  $("list").hidden = terminal;
-  if (terminal) { renderTerminal(rec, start); return aligned; }
-
-  const cur = d.current;
-  const cw = wmo(cur.weather_code, cur.is_day === 1);
-  $("heroIcon").textContent = cw.icon;
-  $("heroTemp").textContent = Math.round(num(cur.temperature_2m)) + deg;
-  $("heroDesc").textContent = cw.label;
-
-  const dd = d.daily;
-  $("chips").innerHTML = [
-    ["↑ Sunrise", fmtClock(dd.sunrise[0])],
-    ["↓ Sunset", fmtClock(dd.sunset[0])],
-    ["High", Math.round(num(dd.temperature_2m_max[0])) + "°"],
-    ["Low", Math.round(num(dd.temperature_2m_min[0])) + "°"],
-    ["Rain today", (imperial ? num(dd.precipitation_sum[0]).toFixed(2) : num(dd.precipitation_sum[0]).toFixed(1)) + " " + unitWord],
-  ].map(([k, v]) => `<span class="chip">${k} <b>${v}</b></span>`).join("");
-
-  $("unitHead").textContent = deg;
-  $("amtHead").textContent = "Amount (" + unitWord + ")";
-
-  // bar scale: full bar = 6 mm/hour
-  const fullMm = 6;
-  const sunMarks = {};
-  [0, 1].forEach((i) => {
-    if (dd.sunrise[i]) sunMarks[dd.sunrise[i].slice(0, 13)] = "↑ Sunrise " + fmtClock(dd.sunrise[i]);
-    if (dd.sunset[i]) sunMarks[dd.sunset[i].slice(0, 13)] = "↓ Sunset " + fmtClock(dd.sunset[i]);
-  });
-
-  const H = d.hourly;
-  const end = Math.min(H.time.length, start + HOURS);
-  let html = "";
-  for (let i = start; i < end; i++) {
-    const time = H.time[i];
-    const temp = num(H.temperature_2m[i]);
-    const mm = mmOf(num(H.precipitation[i]));
-    const amt = num(H.precipitation[i]);
-    const prob = Math.round(num(H.precipitation_probability[i]));
-    const w = wmo(H.weather_code[i], H.is_day[i] === 1);
-    const pct = Math.min(100, (mm / fullMm) * 100);
-    const color = mm >= 2 ? "var(--heavy)" : mm >= 0.5 ? "var(--mod)" : "var(--light)";
-    const isNow = i === start;
-    let mark = sunMarks[time.slice(0, 13)];
-    const dayLabel = hourOf(time) === 0
-      ? new Date(+time.slice(0, 4), +time.slice(5, 7) - 1, +time.slice(8, 10)).toLocaleDateString([], { weekday: "long" })
-      : "";
-    html += `
-      <div class="row${isNow ? " now" : ""}">
-        <div class="hr">${isNow ? "Now" : fmtHour(time)}</div>
-        <div class="ic" title="${w.label}">${w.icon}</div>
-        <div class="tp" style="color:${tempColor(temp, units)}">${Math.round(temp)}°</div>
-        <div class="pr${prob >= 50 ? " hi" : ""}">${prob}%</div>
-        <div class="bar">
-          <div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div>
-          <div class="amt">${fmtAmt(amt)}</div>
-        </div>
-        ${(mark || dayLabel) ? `<div class="note">${dayLabel ? `<b>${dayLabel}</b>` : ""}${dayLabel && mark ? " · " : ""}${mark ? `<span class="sun">${mark}</span>` : ""}</div>` : ""}
-      </div>`;
+  for (let i = start; i < H.time.length && H.time[i].startsWith(today); i++) {
+    const tm = H.time[i];
+    const t = Math.round(num(H.temperature_2m[i])), mm = num(H.precipitation[i]);
+    const pv = H.precipitation_probability[i];
+    const p = typeof pv === "number" ? Math.round(pv) : -1;
+    let cells = Math.min(20, Math.round(mm * 50));       // 0.02 in per cell
+    if (mm > 0 && cells === 0) cells = 1;
+    const bc = mm >= 0.08 ? "hr" : mm >= 0.02 ? "y" : "c";
+    L.push("  " + ps(fmtHour(tm), 4) + "  " + sp(tcls(t), ps(t + "°", 4)) + "  " +
+      sp(p < 30 ? "d" : "", ps(p < 0 ? "--" : p + "%", 4)) + "  " +
+      sp(bc, "▮".repeat(cells)) + sp("d", "▯".repeat(20 - cells)));
+    const key = tm.slice(0, 13);
+    if (key === sr.slice(0, 13)) L.push("        " + sp("sy", "↑ sunrise " + fmtClock(sr)));
+    if (key === ss.slice(0, 13)) L.push("        " + sp("b", "↓ sunset " + fmtClock(ss)));
   }
-  $("rows").innerHTML = html;
-  $("hero").hidden = false;
-  $("list").hidden = false;
-  return aligned;
+  L.push(sp("d", "─".repeat(W)));
+  $("term").innerHTML = L.join("\n");
+  $("term").hidden = false;
+  return true;
 }
 
 function setStatus(text, warn = false) {
@@ -439,10 +194,9 @@ let busy = false;
 async function refresh(force = false) {
   const zip = load(K.zip);
   if (!zip) { openDialog(true); return; }
-  const units = load(K.units, "imperial");
 
   let rec = load(K.fc);
-  const usable = rec && rec.zip === zip && rec.units === units;
+  const usable = rec && rec.v === VER && rec.zip === zip;
   let aligned = false;
   if (usable) {
     aligned = render(rec);
@@ -455,42 +209,35 @@ async function refresh(force = false) {
   $("refresh").classList.add("spin");
   try {
     const geo = await getGeo(zip);
-    const data = await getForecast(geo, units);
-    rec = { zip, units, geo, data, t: Date.now() };
+    const data = await getForecast(geo);
+    rec = { v: VER, zip, data, t: Date.now() };
     save(K.fc, rec);
     render(rec);
     setStatus("Updated " + fmtLocalTime(rec.t));
   } catch (e) {
-    if (usable && aligned) {
-      setStatus("Offline: showing the forecast saved at " + fmtLocalTime(rec.t), true);
-    } else if (usable) {
-      setStatus("Offline, and the saved forecast is out of date. Reconnect to refresh.", true);
-    } else {
-      setStatus(e.message || "Couldn't load the forecast.", true);
-    }
+    if (usable && aligned) setStatus("Offline: showing the forecast saved at " + fmtLocalTime(rec.t), true);
+    else if (usable) setStatus("Offline, and the saved forecast is out of date. Reconnect to refresh.", true);
+    else setStatus(e.message || "Couldn't load the forecast.", true);
   } finally {
     busy = false;
     $("refresh").classList.remove("spin");
   }
 }
 
-// ---------- settings dialog ----------
+// ---------- ZIP dialog ----------
 const dlg = $("dlg"), form = $("form"), zipInput = $("zip"), errEl = $("err");
 
 function openDialog(firstRun) {
   zipInput.value = load(K.zip, "") || "";
-  $("units").value = load(K.units, "imperial");
-  $("theme").value = load(K.theme, "terminal");
   errEl.textContent = "";
   $("cancel").hidden = firstRun;
-  $("dlgTitle").textContent = firstRun ? "Welcome to Undercast" : "Settings";
+  $("dlgTitle").textContent = firstRun ? "Welcome to Undercast" : "Change ZIP code";
   $("save").textContent = firstRun ? "Show forecast" : "Save";
   dlg.dataset.first = firstRun ? "1" : "";
   if (!dlg.open) dlg.showModal();
   if (firstRun) setTimeout(() => zipInput.focus(), 50);
 }
 
-// first-run: don't let Esc dismiss the dialog before a ZIP exists
 dlg.addEventListener("cancel", (e) => { if (dlg.dataset.first) e.preventDefault(); });
 $("cancel").addEventListener("click", () => dlg.close());
 zipInput.addEventListener("input", () => { zipInput.value = zipInput.value.replace(/\D/g, "").slice(0, 5); });
@@ -504,9 +251,6 @@ form.addEventListener("submit", async (e) => {
   try {
     await getGeo(zip);                         // validates the ZIP before we keep it
     save(K.zip, zip);
-    save(K.units, $("units").value);
-    save(K.theme, $("theme").value);
-    applyTheme();
     dlg.dataset.first = "";
     dlg.close();
     refresh(true);
@@ -530,7 +274,6 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 
-applyTheme();
 refresh();
 </script>
 </body>

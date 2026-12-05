@@ -1,10 +1,12 @@
 # Undercast
 
-A phone-installable web app (PWA). On first launch it asks for your US ZIP code, saves it on the device, and shows an hourly forecast: temperature, rain chance, rainfall, sunrise/sunset.
+A phone-installable web app (PWA) that shows the same forecast as the Linux `rain` script. On first launch it asks for your US ZIP code and saves it on the device. After that it shows today's remaining hours: temperature, rain chance, and a rain gauge per hour, plus sunrise/sunset and the day's high, low, total rain and max chance.
 
 - ZIP -> coordinates: [Zippopotam.us](https://zippopotam.us/) (free, no key)
 - Forecast: [Open-Meteo](https://open-meteo.com/) (free for non-commercial use, no key)
-- Saved in `localStorage`: your ZIP, units, the ZIP's coordinates, and the last forecast, so it opens instantly and works offline with the last forecast.
+- Saved in `localStorage`: your ZIP, the ZIP's coordinates, and the last forecast, so it opens instantly and works offline with the last forecast.
+
+Units are °F and inches. Each ▮ in the gauge is 0.02 in of rain, and a full bar is 0.40 in or more. Use the ⚙ button to change the ZIP.
 
 ## Host it on GitHub Pages
 
@@ -18,8 +20,6 @@ A phone-installable web app (PWA). On first launch it asks for your US ZIP code,
 - **iPhone (Safari):** open the URL, tap Share, then **Add to Home Screen**.
 - **Android (Chrome):** open the URL, tap the ⋮ menu, then **Install app** (or **Add to Home screen**).
 
-Use the ⚙ button to change the ZIP code, switch between °F/inches and °C/mm, or pick the look: **Terminal** (default, matches the Linux `rain` script) or **Modern** (cards and icons).
-
 ## Updating
 
-Edit the files in the repo. If you change `index.html`, bump `CACHE` in `sw.js` (e.g. `undercast-v4`) so installed copies pick it up.
+Edit the files in the repo. If you change `index.html`, bump `CACHE` in `sw.js` (e.g. `undercast-v5`) so installed copies pick it up.
